@@ -1,0 +1,148 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Espace Entreprise{% endblock %}
+
+{% block body %}
+
+    <div class="container py-4">
+
+        <!-- En-tête -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="fw-bold">Espace Entreprise</h1>
+            <div class="text-muted">
+                Connecté en tant que : <strong>{{ app.user.email }}</strong>
+            </div>
+        </div>
+
+        {# Calcul des stats #}
+        {% set offres_actives = offres|filter(o => o.status == 'active')|length %}
+        {% set candidatures_total = candidatures|length %}
+        {% set candidatures_new = candidatures|filter(c => c.status == 'new')|length %}
+
+        <!-- Statistiques -->
+        <div class="row mb-5">
+
+            <div class="col-md-4">
+                <div class="card shadow-sm text-center">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">Offres actives</h5>
+                        <p class="display-5 fw-bold text-primary">{{ offres_actives }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm text-center">
+                    <div class="card-body">
+                        <h5 class="card-title text-success">Candidatures reçues</h5>
+                        <p class="display-5 fw-bold text-success">{{ candidatures_total }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm text-center">
+                    <div class="card-body">
+                        <h5 class="card-title text-warning">À traiter</h5>
+                        <p class="display-5 fw-bold text-warning">{{ candidatures_new }}</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bloc 1 : Mes Offres -->
+        <div class="mb-5">
+            <h3 class="mb-3 fw-semibold">Mes Offres</h3>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle">
+                    <thead class="table-light">
+                    <tr>
+                        <th>Titre</th>
+                        <th>Date publication</th>
+                        <th>Nb candidatures</th>
+                        <th>Statut</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for offre in offres %}
+                        <tr>
+                            <td>{{ offre.title }}</td>
+                            <td>{{ offre.published_date|date('d/m/Y') }}</td>
+                            <td>{{ offre.candidates_count }}</td>
+                            <td>
+                                {% if offre.status == 'active' %}
+                                    <span class="badge bg-success">Active</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">Archivée</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-center">
+                                <a href="#" class="btn btn-sm btn-primary">Voir</a>
+                                <a href="#" class="btn btn-sm btn-warning">Modifier</a>
+                                <a href="#" class="btn btn-sm btn-danger">Supprimer</a>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="5" class="text-center text-muted">Aucune offre publiée</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Bloc 2 : Candidatures Récentes -->
+        <div class="mb-5">
+            <h3 class="mb-3 fw-semibold">Candidatures Récentes</h3>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle">
+                    <thead class="table-light">
+                    <tr>
+                        <th>Candidat</th>
+                        <th>Offre</th>
+                        <th>Date</th>
+                        <th>Statut</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for c in candidatures %}
+                        <tr>
+                            <td>{{ c.student_name }}</td>
+                            <td>{{ c.stage_title }}</td>
+                            <td>{{ c.applied_date|date('d/m/Y') }}</td>
+                            <td>
+                                {% if c.status == 'new' %}
+                                    <span class="badge bg-warning text-dark">Nouveau</span>
+                                {% elseif c.status == 'reviewed' %}
+                                    <span class="badge bg-info text-dark">En revue</span>
+                                {% elseif c.status == 'interview_scheduled' %}
+                                    <span class="badge bg-primary">Entretien</span>
+                                {% elseif c.status == 'rejected' %}
+                                    <span class="badge bg-danger">Refusé</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">Inconnu</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-center">
+                                <a href="#" class="btn btn-sm btn-primary">Voir</a>
+                                <a href="#" class="btn btn-sm btn-success">Accepter</a>
+                                <a href="#" class="btn btn-sm btn-danger">Refuser</a>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="5" class="text-center text-muted">Aucune candidature récente</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}StageConnect{% endblock %}
+
+{% block body %}
+
+    <div class="container py-5 text-center">
+
+        <!-- Titre principal -->
+        <h1 class="display-4 fw-bold mb-3">Bienvenue sur StageConnect 🎯</h1>
+
+        <!-- Sous-titre -->
+        <p class="lead text-muted mb-5">
+            Trouvez et postulez facilement aux meilleures offres de stages. Étudiants et entreprises, connectez-vous dès maintenant !
+        </p>
+
+        <!-- Lien bas de page -->
+        <p class="text-muted">
+            Déjà inscrit ? <a href="{{ path('app_login') }}">Se connecter</a>
+        </p>
+
+    </div>
+
+{% endblock %}

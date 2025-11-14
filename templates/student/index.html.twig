@@ -1,0 +1,102 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Espace Étudiant{% endblock %}
+
+{% block body %}
+
+    <div class="container py-4">
+
+        <!-- En-tête -->
+        <div class="mb-4">
+            <h1 class="fw-bold">Bienvenue, {{ app.user.firstName }} 👋</h1>
+            <p class="text-muted">Voici un aperçu de vos candidatures et des offres disponibles.</p>
+        </div>
+
+        <!-- Bloc 1 : Mes Candidatures -->
+        <div class="mb-5">
+            <h3 class="mb-3 fw-semibold">Mes Candidatures</h3>
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle">
+                    <thead class="table-light">
+                    <tr>
+                        <th>Poste</th>
+                        <th>Entreprise</th>
+                        <th>Date</th>
+                        <th>Statut</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    {% for c in candidatures %}
+                        <tr>
+                            <td>{{ c.stage_title }}</td>
+                            <td>{{ c.company }}</td>
+                            <td>{{ c.applied_date|date('d/m/Y') }}</td>
+                            <td>
+                                {% if c.status == 'new' %}
+                                    <span class="badge bg-warning text-dark">Nouveau</span>
+                                {% elseif c.status == 'accepted' %}
+                                    <span class="badge bg-success">Accepté</span>
+                                {% elseif c.status == 'rejected' %}
+                                    <span class="badge bg-danger">Refusé</span>
+                                {% elseif c.status == 'interview_scheduled' %}
+                                    <span class="badge bg-primary">Entretien</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">Inconnu</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="4" class="text-center text-muted">Aucune candidature pour le moment</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Bloc 2 : Offres Disponibles -->
+        <div class="mb-4">
+            <h3 class="mb-3 fw-semibold">Offres Disponibles</h3>
+
+            <div class="row g-4">
+                {% for offre in offres %}
+                    <div class="col-md-4">
+                        <div class="card shadow-sm h-100">
+
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">{{ offre.title }}</h5>
+                            </div>
+
+                            <div class="card-body">
+                                <p class="mb-1">
+                                    <strong>Entreprise :</strong> {{ offre.company }}
+                                </p>
+                                <p class="mb-1">
+                                    <strong>Lieu :</strong> {{ offre.location }}
+                                </p>
+                                <p class="text-muted mb-3">
+                                    Durée : {{ offre.duration }}
+                                </p>
+
+                                <div class="d-flex justify-content-between">
+                                    <a href="#" class="btn btn-info text-white">Détails</a>
+                                    <a href="#" class="btn btn-success">Postuler</a>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="col-12 text-center text-muted">
+                        Aucune offre disponible actuellement.
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+
+{% endblock %}
